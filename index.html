@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySync - Group Study Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar">
+        <div class="logo">
+            <h1>📚 StudySync</h1>
+        </div>
+        <ul class="nav-links">
+            <li class="active" data-page="dashboard">
+                <span class="icon">🏠</span>
+                <span>Dashboard</span>
+            </li>
+            <li data-page="my-logs">
+                <span class="icon">📝</span>
+                <span>My Logs</span>
+            </li>
+            <li data-page="group">
+                <span class="icon">👥</span>
+                <span>Group Overview</span>
+            </li>
+        </ul>
+        <div class="user-section">
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+                <p class="user-name" id="currentUser">Guest</p>
+                <p class="user-role">Student</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+        
+        <!-- HEADER -->
+        <header class="top-header">
+            
+             <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div class="header-left">
+                <h2 class="greeting" id="greeting">Good morning!</h2>
+                <p class="current-date" id="currentDate">Loading...</p>
+            </div>
+            <button class="btn-primary" id="addLogBtn">
+                <span>➕</span> Add Study Log
+            </button>
+        </header>
+
+        <!-- PAGE: DASHBOARD (default view) -->
+        <div class="page active" id="dashboard-page">
+            
+            <!-- STATISTICS CARDS -->
+            <section class="stats-grid">
+                <div class="stat-card cyan-glow">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <h3 id="totalHoursWeek">0</h3>
+                        <p>Study Hours This Week</p>
+                    </div>
+                </div>
+
+                <div class="stat-card purple-glow">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3 id="totalEntriesToday">0</h3>
+                        <p>Entries Today</p>
+                    </div>
+                </div>
+
+                <div class="stat-card green-glow">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="activeMembers">0</h3>
+                        <p>Active Members</p>
+                    </div>
+                </div>
+
+                <div class="stat-card orange-glow">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info">
+                        <h3 id="longestStreak">0</h3>
+                        <p>Day Longest Streak</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN DASHBOARD CONTENT (2 columns) -->
+            <div class="dashboard-grid">
+                
+                <!-- LEFT COLUMN -->
+                <div class="left-column">
+                    <!-- PROGRESS OVERVIEW -->
+        <div class="card">
+            <div class="card-header-flex">
+                <h3 class="card-title">📈 Weekly Progress</h3>
+                <div class="chart-toggle">
+                    <button class="chart-btn active" data-chart="week">Week</button>
+                    <button class="chart-btn" data-chart="month">Month</button>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Your Goal: 20 hours/week</span>
+                        <span class="progress-percent" id="goalPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="goalProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+                
+        <!-- Chart.js Bar Chart -->
+        <div class="chart-container">
+            <canvas id="weeklyChart"></canvas>
+        </div>
+    </div>
+                    <!-- RECENT ACTIVITY FEED -->
+                    <div class="card">
+                        <h3 class="card-title">🔔 Recent Activity</h3>
+                        <div class="activity-feed" id="activityFeed">
+                            <p class="loading-text">Loading recent activity...</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="right-column">
+                    
+                    <!-- LEADERBOARD -->
+                    <div class="card">
+                        <h3 class="card-title">🏆 Top Learners This Week</h3>
+                        <div class="leaderboard" id="leaderboard">
+                            <p class="loading-text">Loading leaderboard...</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PAGE: MY LOGS -->
+        <div class="page" id="my-logs-page">
+            <div class="page-header">
+                <h2>📝 My Study Logs</h2>
+                <p>View, edit, and manage your personal study entries</p>
+            </div>
+            <div class="card">
+                <div class="logs-container" id="myLogsContainer">
+                    <p class="loading-text">Loading your logs...</p>
+                </div>
+            </div>
+        </div>
+
+                <!-- PAGE: GROUP OVERVIEW -->
+        <div class="page" id="group-page">
+            <div class="page-header">
+                <h2>👥 Group Overview</h2>
+                <p>See what everyone in your study group is learning</p>
+            </div>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <label>Filter by member:</label>
+                <select id="userFilter" class="filter-select">
+                    <option value="all">All Members</option>
+                </select>
+            </div>
+            
+            <div class="card">
+                <div class="logs-container" id="groupLogsContainer">
+                    <p class="loading-text">Loading group activity...</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL: ADD STUDY LOG -->
+    <div class="modal" id="addLogModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Add New Study Log</h2>
+                <button class="close-btn" id="closeModalBtn">✕</button>
+            </div>
+            
+            <form id="studyLogForm">
+                
+                <!-- Username Input -->
+                <div class="form-group">
+                    <label>👤 Your Name</label>
+                    <input type="text" id="userName" placeholder="Enter your name" required>
+                </div>
+
+                <!-- Topic Input -->
+                <div class="form-group">
+                    <label>📚 Topic / Subject</label>
+                    <input type="text" id="topic" placeholder="e.g., React Hooks, Calculus, Spanish Verbs" required>
+                </div>
+
+                <!-- What I Learned -->
+                <div class="form-group">
+                    <label>💡 What I Learned</label>
+                    <textarea id="learned" rows="4" placeholder="Summarize what you learned today..." required></textarea>
+                </div>
+
+                <!-- Time Spent -->
+                <div class="form-group">
+                    <label>⏱️ Time Spent (minutes)</label>
+                    <input type="number" id="timeSpent" min="1" placeholder="e.g., 60" required>
+                </div>
+
+                <!-- Mood Picker -->
+                <div class="form-group">
+                    <label>😊 How do you feel?</label>
+                    <div class="mood-picker">
+                        <button type="button" class="mood-btn" data-mood="🔥">🔥</button>
+                        <button type="button" class="mood-btn" data-mood="💪">💪</button>
+                        <button type="button" class="mood-btn" data-mood="✅">✅</button>
+                        <button type="button" class="mood-btn" data-mood="📚">📚</button>
+                        <button type="button" class="mood-btn" data-mood="😩">😩</button>
+                        <button type="button" class="mood-btn" data-mood="⚡">⚡</button>
+                    </div>
+                    <input type="hidden" id="mood" value="✅" required>
+                </div>
+
+                <!-- Resources Used (Optional) -->
+                <div class="form-group">
+                    <label>🔗 Resources Used (optional)</label>
+                    <input type="text" id="resources" placeholder="e.g., YouTube, MDN Docs, Coursera">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-primary btn-full">
+                    <span>💾</span> Save Study Log
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+        <!-- MODAL: EDIT STUDY LOG -->
+    <div class="modal" id="editLogModal">
+        <div class="modal-overlay" id="editModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Edit Study Log</h2>
+                <button class="close-btn" id="closeEditModalBtn">✕</button>
+            </div>
+            
+            <form id="editLogForm">
+                <input type="hidden" id="editLogId">
+                
+                <!-- Topic Input -->
+                <div class="form-group">
+                    <label>📚 Topic / Subject</label>
+                    <input type="text" id="editTopic" required>
+                </div>
+
+                <!-- What I Learned -->
+                <div class="form-group">
+                    <label>💡 What I Learned</label>
+                    <textarea id="editLearned" rows="4" required></textarea>
+                </div>
+
+                <!-- Time Spent -->
+                <div class="form-group">
+                    <label>⏱️ Time Spent (minutes)</label>
+                    <input type="number" id="editTimeSpent" min="1" required>
+                </div>
+
+                <!-- Mood Picker -->
+                <div class="form-group">
+                    <label>😊 How do you feel?</label>
+                    <div class="mood-picker" id="editMoodPicker">
+                        <button type="button" class="mood-btn edit-mood-btn" data-mood="🔥">🔥</button>
+                        <button type="button" class="mood-btn edit-mood-btn" data-mood="💪">💪</button>
+                        <button type="button" class="mood-btn edit-mood-btn" data-mood="✅">✅</button>
+                        <button type="button" class="mood-btn edit-mood-btn" data-mood="📚">📚</button>
+                        <button type="button" class="mood-btn edit-mood-btn" data-mood="😩">😩</button>
+                        <button type="button" class="mood-btn edit-mood-btn" data-mood="⚡">⚡</button>
+                    </div>
+                    <input type="hidden" id="editMood" required>
+                </div>
+
+                <!-- Resources Used (Optional) -->
+                <div class="form-group">
+                    <label>🔗 Resources Used (optional)</label>
+                    <input type="text" id="editResources">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-primary btn-full">
+                    <span>💾</span> Update Study Log
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
